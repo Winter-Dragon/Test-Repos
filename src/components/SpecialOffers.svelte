@@ -1,5 +1,8 @@
 <script>
-  const homes = [
+  const discount = 0.07; // Скидка 7%
+  const formatPrice = (num) => '£' + num.toLocaleString('en-GB');
+
+  const rawHomes = [
     {
       id: 1,
       image: 'design/special-offers/assets/offer-QS-1209.png',
@@ -7,8 +10,7 @@
       location: 'Quayside, floor 12',
       specs: '2 bedrooms, 58.1 m²',
       details: 'Water side, no balcony',
-      price: '£361,800',
-      oldPrice: '£389,000'
+      listPrice: 389000
     },
     {
       id: 2,
@@ -17,8 +19,7 @@
       location: 'Crane House, floor 9',
       specs: '2 bedrooms, 58.4 m²',
       details: 'North-west corner, balcony over the courtyard',
-      price: '£311,100',
-      oldPrice: '£334,500'
+      listPrice: 334500
     },
     {
       id: 3,
@@ -27,8 +28,7 @@
       location: 'Yard, floor 7',
       specs: '2 bedrooms, 70.3 m²',
       details: 'South-east corner, balcony over the courtyard',
-      price: '£339,900',
-      oldPrice: '£365,500'
+      listPrice: 365500
     },
     {
       id: 4,
@@ -37,10 +37,21 @@
       location: 'Terrace, floor 6',
       specs: '2 bedrooms, 74.8 m²',
       details: 'Old town side, balcony facing the old town',
-      price: '£382,200',
-      oldPrice: '£411,000'
+      listPrice: 411000
     }
   ];
+
+  const homes = rawHomes.map((home) => {
+    const calculatedOfferPrice = Math.round((home.listPrice * (1 - discount)) / 100) * 100;
+
+    return {
+    
+      ...home,
+
+      listPrice: formatPrice(home.listPrice),
+      offerPrice: formatPrice(calculatedOfferPrice)
+    };
+  })
 </script>
 
 <section id="special-offers" class="special-offers">
@@ -69,8 +80,8 @@
             <p class="homes-details">{homes.details}</p>
 
             <div class="homes-prices">
-              <span class="homes-current-price">{homes.price}</span>
-              <span class="homes-old-price">{homes.oldPrice}</span>
+              <span class="homes-current-price">{homes.offerPrice}</span>
+              <span class="homes-old-price">{homes.listPrice}</span>
             </div>
 
             <!-- Ссылка будет работать в файле основного проекта App.svelte -->
