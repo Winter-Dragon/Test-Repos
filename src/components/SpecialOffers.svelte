@@ -43,38 +43,38 @@
   ];
 </script>
 
-<section class="special-offers" id="special-offers">
-  <div class="container">
-    <div class="header">
-      <h2 class="title">Special offers</h2>
-      <p class="subtitle">
+<section id="special-offers" class="special-offers">
+  <div class="special-offers-container">
+    <div class="special-offers-header">
+      <h2 class="special-offers-title">Special offers</h2>
+      <p class="special-offers-subtitle">
         Four homes at 7% off the list price<br>
         until 31 December.
       </p>
     </div>
 
-    <div class="grid">
+    <div class="special-offers-grid">
       {#each homes as homes (homes.id)}
-        <article class="card">
-          <div class="image-wrapper">
+        <article class="homes-card">
+          <div class="homes-image-wrapper">
             <img
               src={homes.image}
               alt={homes.alt}
             />
           </div>
 
-          <div class="info">
-            <p class="location">{homes.location}</p>
-            <h3 class="specs">{homes.specs}</h3>
-            <p class="details">{homes.details}</p>
+          <div class="homes-info">
+            <p class="homes-location">{homes.location}</p>
+            <p class="homes-specs">{homes.specs}</p>
+            <p class="homes-details">{homes.details}</p>
 
-            <div class="prices">
-              <span class="current-price">{homes.price}</span>
-              <span class="old-price">{homes.oldPrice}</span>
+            <div class="homes-prices">
+              <span class="homes-current-price">{homes.price}</span>
+              <span class="homes-old-price">{homes.oldPrice}</span>
             </div>
 
-            <!-- ЗАМЕНИТЬ ССЫЛКУ -->
-            <a class="cta-link" href="#link" on:click|preventDefault={openCallback}>Book a viewing</a>
+            <!-- Ссылка будет работать в файле основного проекта App.svelte -->
+            <a class="homes-link" href="#visit" on:click|preventDefault={openCallback}>Book a viewing</a>
           </div>
         </article>
       {/each}
@@ -85,93 +85,90 @@
 
 <style>
   .special-offers {
-    
-  }
-
-  .container {
-    max-width: 1360px;
-    margin: 0 auto;
-  }
-
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
     margin-bottom: 32px;
   }
 
-  .title {
-    font-size: 46px;
+  .special-offers-container {
+    margin: 0 32px;
   }
 
-  .subtitle {
-    font-size: 16px;
+  .special-offers-header {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 5% 32px 0;
   }
 
-  .grid {
+  .special-offers-title {
+    font-size: var(--step-head);
+  }
+
+  .special-offers-subtitle {
+    font-size: var(--step-body);
+  }
+
+  .special-offers-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 32px; 
   }
 
-  .card {
+  .homes-card {
     display: flex;
     flex-direction: column;
   }
 
-  .image-wrapper {
+  .homes-image-wrapper {
     width: 100%;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     aspect-ratio: 4 / 5;
   }
 
-  .image-wrapper img {
+  .homes-image-wrapper img {
     width: 100%;
     height: 100%;
-    display: block;
   }
 
-   .info {
+   .homes-info {
     display: flex;
     flex-direction: column;
-  }
+  } 
 
-  .location {
-    font-size: 13px;
+  .homes-location {
+    font-size:  14px;
     color: #6b6763;
   }
 
-  .specs {
-    font-size: 18px;
+  .homes-specs {
+    font-size: 24px;
     color: #333231;
   }
 
-  .details {
-    font-size: 13px;
+  .homes-details {
+    font-size: 14px;
     color: #6b6763;
   }
 
-  .prices {
+  .homes-prices {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: 14px;
+    margin: 14px 0;
   }
 
-  .current-price {
-    font-size: 18px;
+  .homes-current-price {
+    font-size: 24px;
     font-weight: 500;
     color: #333231;
   }
 
-  .old-price {
-    font-size: 13px;
+  .homes-old-price {
+    font-size: 14px;
     color: #6b6763;
   }
 
-  .cta-link {
+  .homes-link {
     font-size: 14px;
     color: #333231;
+    text-decoration: underline !important;
   }
 </style>
