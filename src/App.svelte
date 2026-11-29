@@ -907,9 +907,7 @@
     </div>
   </section>
 
-  <section id="specialOffers" class="special-offers">
-    <SpecialOffers />
-  </section>
+  <SpecialOffers />
 
   <section id="catalog" class="catalog wrap">
     <div class="row">
