@@ -119,8 +119,8 @@
 
   .special-offers-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px; 
+    grid-template-columns: repeat(4, minmax(0, 326px));
+    gap: 24px; 
   }
 
   .homes-card {
@@ -178,8 +178,34 @@
   }
 
   .homes-link {
-    font-size: 14px;
+    font-size: 17px;
     color: #333231;
     text-decoration: underline !important;
+    text-underline-offset: 3px;
+  }
+
+  /* Планшеты */ 
+  @media (max-width: 1024px){
+    .special-offers-grid {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    gap: 48px 24px; 
+  }
+  }
+
+  /* Телефоны */ 
+  @media (max-width: 600px){
+    
+    .special-offers-grid {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px; 
+    overflow-x: auto; 
+  }
+
+  .homes-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+  }
+  
   }
 </style>
